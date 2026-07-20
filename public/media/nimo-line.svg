@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#101010"/>
+  <g fill="none" stroke="#c9c9c3" stroke-width="3" opacity=".72">
+    <path d="M421 157h358l74 102v189l-54 76v156l-108 65H512l-109-65V524l-56-76V259z"/>
+    <path d="M471 232h257l53 73v113l-43 58H462l-43-58V305z"/>
+    <path d="M520 525h160v150H520zM390 374H252l-56 48v92l80 52h92M810 374h138l56 48v92l-80 52h-92"/>
+    <path d="M525 329h50M625 329h50M563 400h74M600 675v92"/>
+  </g>
+  <g fill="#eef4f8" opacity=".42" font-family="Arial" font-size="28">
+    <text x="70" y="82">NIMO / ROBOT STRUCTURE STUDY</text>
+    <text x="70" y="830">CAD SOURCE READY · RENDER TO BE ADDED</text>
+  </g>
+</svg>

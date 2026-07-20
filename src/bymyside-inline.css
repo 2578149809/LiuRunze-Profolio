@@ -1,0 +1,804 @@
+/* Extracted from bymyside.html and scoped for same-page portfolio composition. */
+.bmsInline { background:#05070a; color:#eef4f8; }
+.bmsInline {
+        --bg: #05070a;
+        --text: #eef4f8;
+        --muted: rgba(238, 244, 248, 0.72);
+        --quiet: rgba(238, 244, 248, 0.48);
+        --line: rgba(238, 244, 248, 0.2);
+        --light: rgba(238, 238, 232, 0.94);
+        color: var(--text);
+        background: var(--bg);
+        font-family: Inter, Arial, "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+      }
+.bmsInline * {
+        box-sizing: border-box;
+      }
+.bmsInline {
+        margin: 0;
+        background: var(--bg);
+      }
+.bmsInline .nav {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        padding: 22px clamp(22px, 4vw, 76px);
+        color: rgba(238, 244, 248, 0.72);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, rgba(12, 13, 13, 0.46), rgba(5, 7, 10, 0));
+        backdrop-filter: blur(14px);
+      }
+.bmsInline .nav a {
+        color: inherit;
+        text-decoration: none;
+      }
+.bmsInline .pageHero {
+        min-height: 100svh;
+        position: relative;
+        overflow: hidden;
+        background: #05070a;
+      }
+.bmsInline .pageHero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        background-image:
+          linear-gradient(90deg, rgba(5, 7, 10, 0) 0%, rgba(5, 7, 10, 0) 18%, rgba(5, 7, 10, 0.12) 30%, rgba(5, 7, 10, 0.5) 44%, rgba(5, 7, 10, 0.82) 58%, #05070a 72%, #05070a 100%),
+          url("/media/bms-a-01.jpg");
+        background-size: 100% 100%, auto 100%;
+        background-repeat: no-repeat;
+        background-position: 0 0, clamp(-450px, calc(-29vw + 200px), -300px) center;
+      }
+.bmsInline .pageHero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        display: none;
+        pointer-events: none;
+      }
+.bmsInline .heroShell {
+        position: relative;
+        z-index: 1;
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: minmax(330px, 35vw) minmax(820px, 1fr);
+        padding: clamp(58px, 6.2vh, 78px) clamp(30px, 4vw, 76px) clamp(30px, 3.6vh, 46px);
+        gap: clamp(28px, 3.8vw, 68px);
+        align-items: stretch;
+      }
+.bmsInline .productPane {
+        display: none;
+      }
+.bmsInline .contentPane {
+        grid-column: 2;
+        min-width: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        align-content: center;
+        padding-top: clamp(0px, 0.8vh, 8px);
+      }
+.bmsInline .titleArea {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: clamp(14px, 1.8vh, 22px);
+      }
+.bmsInline h1, .bmsInline h2, .bmsInline h3, .bmsInline p {
+        margin-top: 0;
+      }
+.bmsInline h1 {
+        margin: 0 0 clamp(24px, 3vh, 36px);
+        color: var(--text);
+        background: transparent;
+        font-family: Arial, "Helvetica Neue", "HarmonyOS Sans SC", sans-serif;
+        font-size: min(clamp(78px, 6.8vw, 132px), 12.5vw);
+        line-height: 0.82;
+        font-weight: 950;
+        letter-spacing: -0.07em;
+        white-space: nowrap;
+      }
+.bmsInline .projectType {
+        margin: 0;
+        color: rgba(238, 244, 248, 0.88);
+        font-size: clamp(18px, 1.35vw, 24px);
+        line-height: 1.35;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+      }
+.bmsInline .roleTag {
+        display: inline-flex;
+        width: fit-content;
+        margin-top: 12px;
+        padding: 6px 12px;
+        border: 1px solid rgba(238, 244, 248, 0.13);
+        border-radius: 999px;
+        color: rgba(238, 244, 248, 0.62);
+        background: rgba(238, 238, 232, 0.035);
+        font-size: 12px;
+        line-height: 1;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+.bmsInline .projectTags {
+        display: none;
+      }
+.bmsInline .rightSlideIn {
+        animation: rightSlideIn 900ms cubic-bezier(0.19, 1, 0.22, 1) both;
+        background: transparent;
+      }
+.bmsInline .rightSlideIn.delay {
+        animation-delay: 120ms;
+      }
+@keyframes rightSlideIn {
+        from {
+          opacity: 0;
+          transform: translateX(54px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+          filter: blur(0);
+        }
+      }
+.bmsInline .mediaSlideIn {
+        animation: mediaSlideIn 1s cubic-bezier(0.19, 1, 0.22, 1) both;
+      }
+.bmsInline .holdImage.mediaSlideIn {
+        animation-delay: 180ms;
+      }
+.bmsInline .mediaCaption.mediaSlideIn {
+        animation-delay: 300ms;
+      }
+@keyframes mediaSlideIn {
+        from {
+          opacity: 0;
+          transform: translateX(64px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+          filter: blur(0);
+        }
+      }
+.bmsInline .bodyArea {
+        display: grid;
+        grid-template-columns: minmax(430px, 0.95fr) minmax(360px, 0.88fr);
+        gap: clamp(34px, 4.4vw, 78px);
+        align-items: start;
+        padding: clamp(24px, 3.2vh, 40px) 0 clamp(20px, 2.4vh, 32px);
+      }
+.bmsInline .copyBlock {
+        position: relative;
+        align-self: start;
+        max-width: 470px;
+        padding-left: 0;
+      }
+.bmsInline .textColumn {
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        height: clamp(332px, 25.5vw, 440px);
+        min-width: 0;
+      }
+.bmsInline .copyBlock p {
+        margin: 0;
+        color: #f4f7fb;
+        font-size: clamp(15px, 1vw, 18px);
+        line-height: 1.55;
+        letter-spacing: 0.01em;
+      }
+.bmsInline .copyBlock p + p {
+        margin-top: 16px;
+      }
+.bmsInline .mediaCluster {
+        position: relative;
+        width: clamp(320px, 23.5vw, 430px);
+        height: clamp(332px, 25.5vw, 440px);
+        justify-self: end;
+      }
+.bmsInline .mediaCluster::before {
+        content: "";
+        position: absolute;
+        inset: -18px 24px 42px 0;
+        border: 1px solid rgba(238, 244, 248, 0.14);
+        border-right-color: rgba(238, 244, 248, 0.06);
+        border-bottom-color: rgba(238, 244, 248, 0.04);
+        border-radius: 10px;
+      }
+.bmsInline .useImage, .bmsInline .holdImage {
+        position: absolute;
+        display: block;
+        border-radius: 10px;
+        box-shadow: 0 26px 64px rgba(0, 0, 0, 0.48);
+      }
+.bmsInline .useImage {
+        right: 0;
+        top: 0;
+        width: clamp(282px, 21.6vw, 390px);
+        height: clamp(310px, 24vw, 418px);
+        object-fit: cover;
+        object-position: 54% 52%;
+      }
+.bmsInline .holdImage {
+        left: clamp(-22px, calc(-4vw + 50px), 2px);
+        bottom: clamp(-26px, -1.2vw, -12px);
+        z-index: 2;
+        width: clamp(155px, 11.62vw, 217px);
+        height: clamp(109px, 8.17vw, 152px);
+        aspect-ratio: auto;
+        object-fit: cover;
+        object-position: center;
+        opacity: 1;
+        image-rendering: auto;
+        background: #eeeee8;
+      }
+.bmsInline .holdImage.mediaSlideIn {
+        animation-name: holdSlideIn;
+        filter: none;
+        backface-visibility: hidden;
+      }
+@keyframes holdSlideIn {
+        from {
+          opacity: 0;
+          transform: translateX(64px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+.bmsInline .mediaCaption {
+        position: absolute;
+        right: 2px;
+        bottom: 0;
+        margin: 0;
+        color: rgba(238, 244, 248, 0.45);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
+.bmsInline .slogan {
+        display: none;
+      }
+.bmsInline .heroContext {
+        width: 100%;
+        max-width: 470px;
+        margin-top: auto;
+        padding-top: 24px;
+        border-top: 1px solid rgba(238, 244, 248, 0.2);
+      }
+.bmsInline .contextLabel {
+        margin: 0 0 14px;
+        color: #f4f7fb;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+.bmsInline .contextBody {
+        max-width: 470px;
+      }
+.bmsInline .contextLead {
+        max-width: 470px;
+        margin: 0;
+        color: rgba(238, 244, 248, 0.72);
+        font-size: 14px;
+        line-height: 1.72;
+      }
+.bmsInline .contextStats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+      }
+.bmsInline .contextStat {
+        padding-top: 0;
+      }
+.bmsInline .contextStat strong, .bmsInline .contextStat span {
+        display: block;
+      }
+.bmsInline .contextStat strong {
+        margin-bottom: 7px;
+        color: #f4f7fb;
+        font-size: 21px;
+        line-height: 1;
+        font-weight: 800;
+      }
+.bmsInline .contextStat span {
+        color: rgba(244, 247, 251, 0.82);
+        font-size: 12.5px;
+        line-height: 1.62;
+      }
+.bmsInline .pageBridge {
+        display: grid;
+        place-items: center;
+        min-height: clamp(270px, 30vw, 350px);
+        padding: 0 clamp(24px, 6vw, 112px);
+        color: #eef4f8;
+        background: #05070a;
+      }
+.bmsInline .bridgeInner {
+        width: min(100%, 1500px);
+        margin: 0 auto;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 0;
+        min-height: 100%;
+        padding-bottom: 0;
+      }
+.bmsInline .bridgeLabel {
+        margin: 0;
+        color: #5f6466;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+.bmsInline .bridgeBody {
+        width: min(100%, 1120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100%;
+        text-align: center;
+      }
+.bmsInline .bridgeQuote {
+        margin: 0;
+        color: #f4f7fb;
+        font-family: "Microsoft YaHei UI", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+        font-size: 34px;
+        line-height: 1.28;
+        font-weight: 740;
+        text-align: center;
+      }
+.bmsInline .slideFromLeft {
+        animation: slideFromLeft 900ms cubic-bezier(0.19, 1, 0.22, 1) both;
+      }
+.bmsInline .slideFromRight {
+        animation: slideFromRight 900ms cubic-bezier(0.19, 1, 0.22, 1) both;
+      }
+@supports (animation-timeline: view()) {
+.bmsInline .slideFromLeft, .bmsInline .slideFromRight {
+          animation-timeline: view();
+          animation-range: entry 0% cover 34%;
+        }
+
+      
+}
+@keyframes slideFromLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-54px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+          filter: blur(0);
+        }
+      }
+@keyframes slideFromRight {
+        from {
+          opacity: 0;
+          transform: translateX(54px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+          filter: blur(0);
+        }
+      }
+.bmsInline .pageLogic {
+        min-height: 100vh;
+        padding: 96px clamp(20px, 4vw, 76px) 76px;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(238, 238, 232, 0.055), transparent 32%),
+          linear-gradient(180deg, #05070a 0%, #080909 48%, #05070a 100%);
+      }
+.bmsInline .logicGrid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        gap: clamp(34px, 5vw, 82px);
+        align-items: start;
+      }
+.bmsInline .sectionLabel {
+        margin: 0 0 18px;
+        color: #5f6466;
+        font-size: 13px;
+        font-weight: 650;
+      }
+.bmsInline h2 {
+        margin-bottom: 26px;
+        color: #eef4f8;
+        font-size: clamp(34px, 4vw, 72px);
+        line-height: 0.98;
+        letter-spacing: 0.01em;
+      }
+.bmsInline .logicIntro {
+        max-width: 620px;
+      }
+.bmsInline .logicIntro p, .bmsInline .logicCard p {
+        color: rgba(238, 244, 248, 0.74);
+        font-size: 15px;
+        line-height: 1.78;
+      }
+.bmsInline .logicCards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+.bmsInline .logicCard {
+        min-height: 250px;
+        padding: 24px;
+        border-radius: 8px;
+        background: rgba(238, 238, 232, 0.06);
+      }
+.bmsInline .logicCard span {
+        display: block;
+        margin-bottom: 54px;
+        color: rgba(238, 238, 232, 0.58);
+        font-size: 13px;
+      }
+.bmsInline .logicCard h3 {
+        margin: 0 0 14px;
+        color: #eef4f8;
+        font-size: 24px;
+      }
+.bmsInline .pageInsight {
+        min-height: 100svh;
+        padding: 10px clamp(30px, 4vw, 76px) clamp(64px, 7vw, 108px);
+        color: #eef4f8;
+        background: #05070a;
+      }
+.bmsInline .flowHead {
+        width: 100%;
+        margin: 0 auto 30px;
+        padding-top: 0;
+      }
+.bmsInline .flowHead .sectionLabel {
+        margin-bottom: 16px;
+      }
+.bmsInline .flowHead h2 {
+        margin: 0;
+        color: #eef4f8;
+        font-size: 48px;
+        line-height: 1;
+        font-weight: 780;
+      }
+.bmsInline .insightShell {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(420px, 1.14fr);
+        gap: clamp(42px, 7vw, 120px);
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+.bmsInline .insightIntro {
+        align-self: center;
+      }
+.bmsInline .insightIntro .sectionLabel {
+        color: #5f6466;
+      }
+.bmsInline .insightIntro h2 {
+        max-width: 640px;
+        margin: 0 0 26px;
+        color: #eef4f8;
+        font-family: Arial, "Helvetica Neue", "HarmonyOS Sans SC", sans-serif;
+        font-size: clamp(44px, 5.5vw, 88px);
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+      }
+.bmsInline .insightLead {
+        max-width: 540px;
+        margin-bottom: 28px;
+        color: rgba(238, 244, 248, 0.72);
+        font-size: clamp(17px, 1.25vw, 21px);
+        line-height: 1.6;
+      }
+.bmsInline .insightMeta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 620px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(238, 244, 248, 0.22);
+      }
+.bmsInline .insightMeta span, .bmsInline .insightMeta strong {
+        display: block;
+      }
+.bmsInline .insightMeta span {
+        margin-bottom: 8px;
+        color: #5f6466;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+      }
+.bmsInline .insightMeta strong {
+        color: #eef4f8;
+        font-size: 13px;
+        line-height: 1.45;
+        font-weight: 650;
+      }
+.bmsInline .insightVisual {
+        margin: 0;
+      }
+.bmsInline .insightVisual img {
+        display: block;
+        width: 100%;
+        height: clamp(430px, 59vw, 690px);
+        object-fit: cover;
+        object-position: 42% 52%;
+      }
+.bmsInline .insightVisual figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 12px;
+        color: rgba(238, 244, 248, 0.5);
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+.bmsInline .insightStatement {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(180px, 0.35fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: end;
+        padding-top: clamp(42px, 5vw, 76px);
+        border-top: 1px solid rgba(238, 244, 248, 0.22);
+      }
+.bmsInline .insightStatement .sectionLabel {
+        margin-bottom: 0;
+        color: #5f6466;
+      }
+.bmsInline .insightStatement blockquote {
+        max-width: 820px;
+        margin: 0;
+        color: #f4f7fb;
+        font-family: "Microsoft YaHei UI", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+        font-size: clamp(24px, 2.5vw, 42px);
+        line-height: 1.22;
+        font-weight: 760;
+        letter-spacing: -0.015em;
+      }
+.bmsInline .insightFlow {
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0;
+        padding-top: 12px;
+        border-top: 1px solid rgba(238, 244, 248, 0.22);
+        border-bottom: 1px solid rgba(238, 244, 248, 0.22);
+      }
+.bmsInline .insightFlow div {
+        min-height: 300px;
+        padding: 18px 18px 22px;
+        border-right: 1px solid rgba(238, 244, 248, 0.16);
+      }
+.bmsInline .insightFlow div + div {
+        padding-left: 18px;
+      }
+.bmsInline .insightFlow div:last-child {
+        border-right: 0;
+      }
+.bmsInline .insightFlow span, .bmsInline .insightFlow strong, .bmsInline .insightFlow p {
+        display: block;
+      }
+.bmsInline .flowImage {
+        overflow: hidden;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        margin: 0 0 18px;
+        border: 1px solid rgba(238, 244, 248, 0.12);
+        border-radius: 4px;
+        background: rgba(238, 244, 248, 0.04);
+      }
+.bmsInline .flowImage img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform-origin: center;
+      }
+.bmsInline .insightFlow div:last-child .flowImage img {
+        transform: scale(1.5);
+      }
+.bmsInline .insightFlow span {
+        margin-bottom: 14px;
+        color: #f4f7fb;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+.bmsInline .insightFlow strong {
+        color: #f4f7fb;
+        font-size: 15px;
+        font-weight: 700;
+      }
+.bmsInline .insightFlow p {
+        margin: 0;
+        color: rgba(238, 244, 248, 0.72);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+.bmsInline .decisionSection {
+        padding-top: 18px;
+      }
+.bmsInline .decisionRows {
+        display: grid;
+        gap: 18px;
+      }
+.bmsInline .decisionRow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+.bmsInline .decisionRow.top {
+        padding-left: clamp(64px, 8vw, 150px);
+      }
+.bmsInline .decisionRow.bottom {
+        padding-right: clamp(64px, 8vw, 150px);
+      }
+.bmsInline .decisionCard {
+        display: grid;
+        grid-template-columns: minmax(132px, 0.32fr) minmax(0, 0.68fr);
+        min-height: clamp(238px, 16vw, 318px);
+        overflow: hidden;
+        border: 1px solid rgba(238, 244, 248, 0.12);
+        border-radius: 8px;
+        background: rgba(238, 244, 248, 0.045);
+      }
+.bmsInline .decisionCard img {
+        width: 100%;
+        height: 100%;
+        min-height: clamp(238px, 16vw, 318px);
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+.bmsInline .decisionRow.top .decisionCard:nth-child(2) img {
+        object-position: calc(36% - 60px) 50%;
+      }
+.bmsInline .decisionCopy {
+        padding: 20px 20px 18px;
+        background: linear-gradient(180deg, rgba(5, 7, 10, 0.96) 0%, rgba(13, 16, 17, 0.9) 42%, rgba(238, 238, 232, 0.08) 100%);
+      }
+.bmsInline .decisionCopy h4 {
+        margin: 0;
+        color: #f4f7fb;
+        font-size: 22px;
+        line-height: 1.2;
+        font-weight: 760;
+      }
+.bmsInline .decisionCopy p {
+        margin: 12px 0 0;
+        color: rgba(238, 244, 248, 0.72);
+        font-size: clamp(15px, 1vw, 18px);
+        line-height: 1.55;
+      }
+.bmsInline .decisionTag {
+        display: inline-flex;
+        margin-top: 8px;
+        color: rgba(244, 247, 251, 0.78);
+        font-size: 12px;
+        line-height: 1;
+        letter-spacing: 0.08em;
+      }
+.bmsInline .decisionNote {
+        margin: 14px 0 0;
+        color: rgba(238, 244, 248, 0.5);
+        font-size: 12px;
+        line-height: 1.6;
+        letter-spacing: 0.06em;
+        text-align: left;
+      }
+@media (min-aspect-ratio: 16 / 10) {
+.bmsInline .heroShell {
+          grid-template-columns: minmax(330px, 35vw) minmax(850px, 1fr);
+        }
+.bmsInline .bodyArea {
+          grid-template-columns: minmax(450px, 0.96fr) minmax(360px, 0.86fr);
+          padding-top: clamp(22px, 3vh, 36px);
+        }
+
+      
+}
+@media (max-width: 1180px) {
+.bmsInline .heroShell {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+.bmsInline .productPane {
+          display: none;
+        }
+.bmsInline .contentPane {
+          grid-column: 1;
+        }
+.bmsInline .bodyArea {
+          grid-template-columns: 1fr;
+        }
+.bmsInline .mediaCluster {
+          justify-self: start;
+          transform: scale(0.92);
+          transform-origin: left top;
+        }
+
+      
+}
+@media (max-width: 980px) {
+.bmsInline h1 {
+          white-space: normal;
+          font-size: clamp(58px, 16vw, 110px);
+        }
+.bmsInline .insightShell {
+          grid-template-columns: 1fr;
+        }
+.bmsInline .insightVisual {
+          grid-row: 1;
+        }
+.bmsInline .insightStatement {
+          grid-template-columns: 1fr;
+        }
+.bmsInline .insightFlow {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0;
+        }
+.bmsInline .insightFlow div:nth-child(2n) {
+          border-right: 0;
+        }
+.bmsInline .insightFlow div:nth-child(n + 3) {
+          border-top: 1px solid rgba(238, 244, 248, 0.16);
+        }
+.bmsInline .bridgeInner {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+.bmsInline .bridgeLabel {
+          position: static;
+          transform: none;
+        }
+.bmsInline .decisionRow {
+          grid-template-columns: 1fr;
+        }
+.bmsInline .decisionRow.top, .bmsInline .decisionRow.bottom {
+          padding-left: 0;
+          padding-right: 0;
+        }
+.bmsInline .decisionCard {
+          grid-template-columns: 1fr;
+        }
+.bmsInline .decisionCard img {
+          height: auto;
+          min-height: 0;
+          aspect-ratio: 3 / 4;
+        }
+.bmsInline .contextStats {
+          grid-template-columns: 1fr;
+        }
+.bmsInline .heroContext {
+          grid-template-columns: 1fr;
+        }
+.bmsInline .bridgeQuote {
+          font-size: 30px;
+        }
+
+      
+}
+@media (prefers-reduced-motion: reduce) {
+.bmsInline .mediaSlideIn, .bmsInline .slideFromLeft, .bmsInline .slideFromRight {
+          animation: none;
+          opacity: 1;
+          filter: none;
+          transform: none;
+        }
+
+      
+}
+
+    
